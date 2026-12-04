@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: agente-trading-macro-pro
+    runtime: docker
+    plan: standard
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: APP_PASSWORD
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/diario_senales.db
+      - key: NEWS_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: FMP_API_KEY
+        sync: false
+      - key: TWELVE_DATA_API_KEY
+        sync: false
+    disk:
+      name: macro-pro-data
+      mountPath: /var/data
+      sizeGB: 1
